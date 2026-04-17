@@ -1,0 +1,415 @@
+
+- 1 intro de lo que se hara...hasta 26.30 aprox
+
+
+- 2 creo la carpeta en home, PortalNews
+
+- 3 abro visual studio code y abro la carpeta
+
+- 4 creo en PortalNews la carpeta backend y la carpeta frontend
+
+- 5 voy a en el visual studio code y hago clic en el menu terminal, new terminal 28.01
+
+- 6 en la terminal entro en frontend
+
+cd frontend
+
+
+- 7 ahoraa voy a ir a la pagina de vite pero vamos a probar el comando, segun interte de una version especifica seria 5.4.10
+
+
+en la terminal escribo:
+
+
+
+npm install vite@5.4.10
+
+
+para ver la version installada podemos usar npm list vite
+
+
+
+despues voy a usar el comando npm create vite@latest ./ pero lo voy a modificar quedando:
+
+npm create vite@5.4.10 ./
+
+este comando me da error asi que probare con el siguiente:
+
+
+npm i create-vite@5.4.0
+
+
+
+
+da error entonces directamente aplico el comando:
+
+
+cd frontend
+
+
+npm create vite@latest ./
+
+
+elijo react
+
+
+
+29.02
+
+elijo JavaScript
+
+
+elijo yes
+
+si con npm
+
+
+ejecuta el localhost:5173
+
+
+
+
+despues podemos ver en el packege.json que tengo instalada la version vite me figura 8.0.4 y en terminal con el comando npm list vite 8.0.8
+
+
+
+
+
+
+despues desistale react 19 con el comando npm uninstall react react-dom
+
+
+y luego instale el 18 con el comando:
+
+
+npm install react@18.3.1 react-dom@18.3.1
+
+
+
+
+y arreglo el @types/react": con el comando: npm i @types/react@18.3.12
+
+
+
+npm i @types/react-dom@18.3.1
+
+
+listo ahora tiene esas mismas versiones
+
+
+
+
+coloco npm run dev y puedo ver en el navegador como se carga en el localhost:5173
+
+
+32.24
+
+
+ahora vamos a limpiar un poco, para eso vamos a ir a frontend->src-
+
+
+--> primero abro el archivo App-jsx borro todo el codigo y coloco rafce y le doy tab para completar
+
+
+y lo que genera es:
+
+import React from 'react'
+
+const App = () => {
+  return (
+    <div>
+      
+    </div>
+  )
+}
+
+export default App
+
+
+
+y le agrego como en el caso de el entre los div que la palabra App
+
+
+
+
+despues viene la instalacion de las diferentes extensiones en el visual studio code:
+
+
+33.10
+
+
+
+ES7 + React/Redux/React-Native snippets
+
+ES7+ React/Redux/React-Native snippets
+dsznajder
+
+
+otro es prettier - code formatter
+
+de code formatter
+
+
+
+34.22
+
+
+Tailwind CSS IntelliSense
+de Tailwind Labs
+
+
+
+
+Thunder Client
+de Thunder Client
+
+
+Auto Rename Tag
+de Jun Han
+
+35.31
+
+
+
+36.01
+
+--> ahora voy a eliminar el archivo frontend->source->App.css
+
+
+
+--> ahora el archivo frontend->src->indez.css le borro todo el contenido 
+
+
+
+
+36.26
+
+
+
+
+
+
+
+- 2 vite y tailwindcss (en realidad vite ya lo instalamos arriba esto es la instalacion de tailwindcss con vite)
+
+
+https://v3.tailwindcss.com/docs/guides/vite
+
+
+
+la version de el es 3.4.13
+
+
+
+
+37.57
+
+
+
+pasos:
+
+1- crea tu proyecto eso ya lo hicimos 
+
+
+
+2- despues de completarlo el paso anterior, installamos tailwind css
+
+comandos:
+
+
+
+npm install -D tailwindcss@3 postcss autoprefixer
+npx tailwindcss init -p
+
+
+
+
+nota: para ver que version tengo instalada puedo ver el package.json o sino con el comando en la terminal:
+
+
+npm list tailwindcss
+
+en mi caso ahora tengo la 3.4.19
+
+
+
+siguiente paso:
+
+
+
+3- despues de eso pasamos a configurar las rutas de su plantilla
+
+
+debemos agregar las rutas a todos los archivos de plantilla en su tailwind.config.js
+
+este codigo vamos a pegar en nuestro archivo tailwind.config.js
+
+
+
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+
+
+
+
+4- añadir las directivas de tailwind a su CSS
+
+
+
+Añadir el @tailwindDirectivas para cada una de las capas de Tailwind a su ./src/index.css
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+
+guardamos 
+
+
+39.23
+
+
+5- inicia tu proceso de compilacion 
+
+ejecute npm run dev en la terminal
+
+
+
+
+
+nota: antes de eso vamos al paso 6
+
+
+
+6 comenzamos a usar tailwind en nuestro proyecto
+
+Comienza a usar las clases de utilidad de Tailwind para diseñar tu contenido.
+
+
+ <h1 className="text-3xl font-bold underline">
+      Hello world!
+    </h1>
+
+
+copio ese codigo y lo voy a usar en el archivo frontend->source->App.jsx
+
+quedando el codigo del archivo:
+
+
+import React from 'react'
+
+const App = () => {
+  return  <h1 className="text-3xl font-bold underline">Hello world!</h1>
+}
+
+export default App
+
+
+
+voy a modificar el h1 agregando una clase llamada text-red-500, quedando el return:
+
+
+return  <h1 className="text-3xl font-bold underline text-red-500">Hello world!</h1>
+
+
+40.32
+
+
+
+compilo nuevamente npm run dev y puedo ver que ahora me muesrta en rojo y subrayado
+
+
+
+
+41.32
+
+
+bien, es decir que lo que hicimos basicamente fue exportar, ademas de eso instalamos tailwind, la instalacion esta Cess tambien completa.
+
+
+Entonces,  ¿ Que queremos ahora mismo?
+
+
+
+
+
+
+ahora vamos a crear un repo en github de nuestra pagina....tengo que ver cual es la clave de mi cuenta con devgenomade@gmail.com 
+
+
+
+
+
+https://github.com/login
+
+
+
+ 42.11
+
+
+
+
+
+use la cuenta dev.genomade@gmail.com
+
+
+
+
+una vez logeado voy a ir a nuevo repositorio 
+
+nombre del repo News article Application Tutorial
+
+
+el del promern es News-article-Application-TutorialPortal
+
+
+
+
+publico
+
+
+y le doy crear 
+
+
+
+que hacemos ahora?
+
+
+ 
+si entramos en nuestra terminal, entonces la terminal (pero fuera del frontend, seria en el PortalNews
+
+
+
+coloco en la terminal git init
+
+
+43.15
+
+
+
+
+
+
+luego coloco el comando 
+
+git add .
+
+
+
+
+
+
+
+
+
